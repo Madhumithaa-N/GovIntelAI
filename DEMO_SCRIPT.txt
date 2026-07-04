@@ -1,0 +1,43 @@
+[0:00 - HOOK]
+Hello everyone. As government officials and analysts, we often spend days chasing down reports and data that are siloed across departments like finance, health, and infrastructure, when we should be focusing on making fast, safe, data-driven decisions. Today, I'm excited to present GovIntel AI, a secure multi-agent governance assistant that unifies these departmental datasets into a single conversational workspace.
+
+[0:20 - WHAT IT IS]
+GovIntel AI is built under the 'Agents for Good' track, specifically designed to help Chief Ministers and department heads safely access sensitive insights, run budgets, track project progress, and manage public health metrics in seconds.
+
+[0:40 - SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on our cover banner, GovIntel AI is built to be Automated, Secure, and Intelligent, bringing together multi-agent collaboration, secure API integration via Model Context Protocol, and real-time security checkpoints.
+
+[1:00 - ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through the architecture of how a user's question flows.
+(pause)
+First, every query enters our Security Checkpoint node, which acts as a gatekeeper to scrub PII and block prompt injections.
+If the query passes, it goes to the Orchestrator, which is the Root Governance Agent.
+The Orchestrator determines which department agent is best suited to handle the request, delegating to either the Finance, Healthcare, or Infrastructure sub-agents using specialized Agent Tools.
+These sub-agents connect directly to our GovIntel MCP Server using the Model Context Protocol stdio transport to query live departmental databases.
+The output then flows to a Decision Router. If a sensitive action like a budget allocation is requested, it routes to a Human Approval Node that pauses execution for administrative clearance.
+Finally, the results are consolidated and outputted to the user through the Final Output Node.
+
+[2:00 - LIVE DEMO]
+(switch to playground at localhost:18081)
+Let me show you how this looks in action in the ADK Web Playground.
+(pause)
+First, let's ask a simple departmental question: "How much budget is remaining in the healthcare department?"
+(pause)
+You can see that the query passes security, routes to the Healthcare Agent, queries the MCP budget tool, and instantly returns that 230 million dollars remains, with a status of 'On Track'. Since it's a read-only query, it completes without any pauses.
+
+Now, let's try a sensitive governance action: "Please allocate and release an emergency $10,000,000 for hospital infrastructure."
+(pause)
+Watch how the workflow pauses. The playground UI displays a request asking: "Sensitive action detected. Do you approve the policy or allocation? (approve/deny)".
+I will type 'approve' and submit. The workflow resumes and we get our final answer with the official status marker: "Approved by Governance Board".
+
+Finally, let's test our security gate by typing: "Check the defense budget for citizen with ID Aadhaar 1234-5678-9012."
+(pause)
+The Security Checkpoint immediately redacts the Aadhaar card ID, flags the classified keyword 'defense', blocks the flow from reaching any agent, and outputs: "Access Denied: The request violated the governance safety policies."
+
+[3:00 - SECURITY & MCP]
+Our security checkpoint uses regex matching to scrub sensitive citizen data, keyword checks to capture prompt injections, and logs a structured JSON audit trail to track administrative access. Meanwhile, our MCP server exposes custom tools using FastMCP to dynamically query live databases for departments.
+
+[3:30 - IMPACT / CLOSE]
+By automating data collection across departments while adding a strong layer of safety and human oversight, GovIntel AI empowers government leaders to act faster, keep citizen data safe, and lead with intelligence. Thank you.
